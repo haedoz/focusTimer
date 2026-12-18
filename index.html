@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>집중 타이머</title>
+<meta name="theme-color" content="#262222">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" id="favicon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>try{var t=JSON.parse(localStorage.getItem('focusTimer.data.v1')||'{}');var th=(t.settings||{}).theme;if(th){document.documentElement.style.setProperty('--bg',th[0]);document.documentElement.style.setProperty('--fg',th[1])}}catch(e){}</script>
+</head>
+<body>
+<main id="app">
+  <!-- 타이머 -->
+  <section id="screen-timer" class="screen active">
+    <button id="sessionTitle" class="session-title"><span id="sessionDot" class="dot"></span><span id="sessionName">업무</span></button>
+    <div id="phaseLabel" class="phase-label" hidden></div>
+    <div id="dialWrap" class="dial-wrap">
+      <svg id="dial" viewBox="0 0 400 400" aria-label="타이머 다이얼">
+        <path id="pie" d=""></path>
+        <g id="ticks"></g>
+        <g id="numbers"></g>
+        <circle id="handle" r="17" cx="200" cy="52"></circle>
+      </svg>
+    </div>
+    <div id="bigNumber" class="big-number">25</div>
+    <div id="timerButtons" class="timer-buttons" hidden>
+      <button id="pauseBtn" class="pill-btn">일시정지</button>
+      <button id="endBtn" class="pill-btn">종료</button>
+    </div>
+  </section>
+
+  <!-- 통계 -->
+  <section id="screen-stats" class="screen">
+    <button class="session-title stats-title" data-goto="timer"><span class="dot stats-dot"></span><span class="stats-session-name">업무</span></button>
+    <div class="stats-body">
+      <div class="row-between"><h2>추세</h2><button class="text-btn" id="statsSessionBtn">세션 <span class="swap">⇄</span></button></div>
+      <div class="card trend-card">
+        <div class="trend-grid top">
+          <div class="cell"><div class="cell-label">오늘</div><div class="cell-value" id="stToday">00:00</div></div>
+          <div class="cell"><div class="cell-label">이번 주</div><div class="cell-value" id="stWeek">00:00</div></div>
+          <div class="cell"><div class="cell-label">이번 달</div><div class="cell-value" id="stMonth">00:00</div></div>
+        </div>
+        <div class="trend-grid bottom">
+          <div class="cell"><div class="cell-label">최근 7일</div><div class="cell-value" id="st7">00:00</div></div>
+          <div class="cell"><div class="cell-label">최근 28일</div><div class="cell-value" id="st28">00:00</div></div>
+        </div>
+      </div>
+      <div class="row-between section-head"><h2>회고 <span class="arrow">→</span></h2></div>
+      <div class="card review-card" id="reviewCard"></div>
+      <h2 class="section-head">차트</h2>
+      <div id="chart"></div>
+      <div class="chart-summary">
+        <div class="sum-label">집중 횟수</div><div class="sum-value" id="sumCount">0회</div>
+        <div class="sum-label">합계</div><div class="sum-value" id="sumTotal">0분</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="screen-settings" class="screen">
+    <nav id="settingsTabs" class="tabs"></nav>
+    <div id="settingsBody" class="settings-body"></div>
+  </section>
+</main>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal" id="modalBox"></div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
